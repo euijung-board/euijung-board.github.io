@@ -16,7 +16,7 @@ textarea{min-height:60px}
 .ar{text-align:center;color:var(--ac);font-size:20px;line-height:1;margin:4px 0 10px}
 details{margin-top:14px;border-top:1px solid #ececf0;padding-top:10px}summary{cursor:pointer;font-size:13px;color:var(--mut)}
 #pv{white-space:pre-wrap;font-size:14px;background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:12px}
-#pvt{font-weight:700;font-size:16px;margin-bottom:8px}
+#pvt{display:block;font-weight:700;font-size:16px;margin-bottom:8px;min-height:0;resize:none;overflow:hidden}#tauto{font:inherit;font-size:13px;border:0;background:none;color:var(--ac);padding:0;margin-bottom:10px;cursor:pointer;text-decoration:underline}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}td{padding:4px 8px;border-bottom:1px solid #ececf0}td:first-child{color:var(--mut);width:100px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btns button{font:inherit;border:1px solid #d0d0d6;background:#fff;border-radius:8px;padding:9px 16px;cursor:pointer;color:inherit}
 .btns button.p{background:var(--ac);color:#fff;border-color:var(--ac)}#msg{font-size:14px;color:var(--ok);margin-top:8px}
@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}td{p
 </div><div class="ar">↓</div>
 
 <div class="card"><h2>4. 미리보기</h2>
-<div id="pvt"></div><table id="pvi"></table><div id="pv"></div>
+<label class="f" for="pvt">제목 (눌러서 바로 고칠 수 있어요)</label><textarea id="pvt" rows="2"></textarea><button id="tauto" hidden>자동 제목으로 되돌리기</button><table id="pvi"></table><div id="pv"></div>
 <div class="btns"><button id="c1">제목 복사</button><button id="c2">본문 복사</button><button class="p" id="go">올리기 요청</button><button id="rs">새로 쓰기</button></div>
 <div id="msg"></div><p class="hint">"올리기 요청"을 누르면 클로드가 한 번 더 확인한 뒤 올려요.</p>
 </div>
@@ -81,7 +81,7 @@ function build(){
  mshow.textContent=mail?'→ '+mail:'메일 주소가 비어 있어요. "메일 주소 바꾸기"에서 적어 주세요.';
  const act=S.act||'○○ 사용하는',[sex,adj,sexw]=WHO[S.who]||WHO['여성'],[a1,a2]=AGE[S.tage]||AGE['2030'];
  const who=S.who==='남여'?'남여':(S.who==='남성'?'남성':'여성');
- const title=`[${S.tag||'SNS 광고 촬영'}] ${act} ${S.tage||''} ${adj?adj+' ':''}${who} 모집!${S.tsuf?' '+S.tsuf:''}`.replace(/\s+/g,' ');
+ const auto=`[${S.tag||'SNS 광고 촬영'}] ${act} ${S.tage||''} ${adj?adj+' ':''}${who} 모집!${S.tsuf?' '+S.tsuf:''}`.replace(/\s+/g,' '),title=(S.title||'').replace(/\s+/g,' ').trim()||auto;
  const role=`${act} ${sexw}`.replace(/\s+/g,' ');
  const proj=S.proj||`${act.replace(/\s*(사용하는|하는)$/,'')} SNS 광고 촬영`;
  const intro=`${act.replace(/하는$/,'')} 연출하실 ${(S.tage||'').replace(/대$/,'')}대 ${sexw} 배우 분 모집합니다!`;
@@ -89,7 +89,8 @@ function build(){
  const body=[intro,...L(S.extra2),'','<촬영>',`장소 : ${(S.place||'').trim()||'○○'}`,`일자 : ${date}`,'','<촬영내용>',...(S.shot||[]),'','<촬영 준비물>','편한 복장 / 자세한 가이드는 확정시 연락으로 안내드림','','<페이>',`${S.pay||'○○'}만원 (3.3% 별도 공제)`,'','<지원 양식>',`메일 제목에 [${S.mtag||'○○'}]/ 성함/ 나이/ 연락처] 기재해주세요.`,att?`메일에 ${att} 필수로 첨부 부탁드립니다.`:'',`지원은 메일 ${mail||'○○@○○'} 로 지원 부탁드립니다.`,'','합격자에 한해 개별 연락 드리겠습니다.','지원해주시는 모든 분들 감사합니다.'].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
  const info={프로젝트명:proj,촬영기간:date,촬영지역:S.region,역할:role,성별:sex,국적:'내국인 전용',연령:`${a1}~${a2}`,인원:(S.n||1)+'명',페이:S.pay?S.pay+'만원':'',일정:'1회',계약서:'표준 계약서 작성',캐스팅방식:'프로필 심사',마감일:due?'~'+due:'',바로지원:S.direct};
  return{title,body,info}}
-function upd(){save();const b=build();pvt.textContent=b.title;pv.textContent=b.body;
+pvt.oninput=()=>{S.title=pvt.value;upd()};pvt.onblur=()=>upd();tauto.onclick=()=>{S.title='';upd()};
+function upd(){save();const b=build();if(document.activeElement!==pvt)pvt.value=b.title;tauto.hidden=!(S.title||'').trim();pvt.style.height='auto';pvt.style.height=pvt.scrollHeight+2+'px';pv.textContent=b.body;
  pvi.replaceChildren(...Object.entries(b.info).map(([k,v])=>{const r=document.createElement('tr');r.innerHTML='<td></td><td></td>';r.cells[0].textContent=k;r.cells[1].textContent=v||'—';return r}))}
 const cp=async t=>{try{await navigator.clipboard.writeText(t);msg.textContent='복사했어요'}catch{msg.textContent='복사하지 못했어요'}};
 c1.onclick=()=>cp(build().title);c2.onclick=()=>cp(build().body);
