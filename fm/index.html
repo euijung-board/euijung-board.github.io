@@ -42,7 +42,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}td{p
 </div><div class="ar">↓</div>
 
 <div class="card"><h2>2. 촬영 내용</h2>
-<label class="f">장소</label><div class="chips" data-k="place" data-one><button>스튜디오 or 가정집</button><button>집 내부에서 촬영</button></div>
+<label class="f">장소</label><input type="text" data-k="place" placeholder="예: 서울 마포구 스튜디오">
 <label class="f">촬영 내용 (여러 개 고르기)</label><div class="chips" data-k="shot"><button>오버하면서 제품 감탄하는 촬영</button><button>친구와 대화하면서 제품 감탄하는 촬영</button><button>제품 사용 전, 후의 모습을 비교하는 촬영</button><button>핸드폰 들고 셀프 카메라 촬영</button><button>연기 영상 자세한 가이드 제공</button></div>
 <label class="f">덧붙일 말 (줄마다 한 문장)</label><textarea data-k="extra2" placeholder="예: 텐션 높은 분 환영!"></textarea>
 </div><div class="ar">↓</div>
@@ -65,11 +65,11 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}td{p
 </div>
 </main>
 <script>
-const D={tag:'SNS 광고 촬영',tage:'2030',who:'여성',region:'서울',n:'1',direct:'안 씀 (메일 지원)',place:'스튜디오 or 가정집',shot:['제품 사용 전, 후의 모습을 비교하는 촬영','연기 영상 자세한 가이드 제공'],extra2:'텐션 높은 분 환영!',att:['최근 사진','본인 목소리가 나오는 영상'],mpick:'회사 계정',mailP:'',mailC:''};
+const D={tag:'SNS 광고 촬영',tage:'2030',who:'여성',region:'서울',n:'1',direct:'안 씀 (메일 지원)',place:'',placeV:2,shot:['제품 사용 전, 후의 모습을 비교하는 촬영','연기 영상 자세한 가이드 제공'],extra2:'텐션 높은 분 환영!',att:['최근 사진','본인 목소리가 나오는 영상'],mpick:'회사 계정',mailP:'',mailC:''};
 const WD='일월화수목금토';const md=v=>{if(!v)return'';const d=new Date(v+'T00:00');return`${d.getMonth()+1}월 ${d.getDate()}일`};const mdw=v=>v?`${md(v)} (${WD[new Date(v+'T00:00').getDay()]})`:'';
 const AGE={'20대':['20대 초반','20대 후반'],'2030':['20대 중반','30대 초반'],'30대':['30대 초반','30대 후반']};
 const WHO={'여성':['여자','예쁜','여성'],'남성':['남자','잘생긴','남성'],'남여':['남자,여자','','남성, 여성']};
-let S;try{S=JSON.parse(localStorage.getItem('fm4')||'null')}catch{}S=Object.assign(JSON.parse(JSON.stringify(D)),S||{});
+let S;try{S=JSON.parse(localStorage.getItem('fm4')||'null')}catch{}if(S&&S.placeV!==2){S.place='';S.placeV=2}S=Object.assign(JSON.parse(JSON.stringify(D)),S||{});
 const save=()=>{try{localStorage.setItem('fm4',JSON.stringify(S))}catch{}};
 document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k,one=c.hasAttribute('data-one');
  const paint=()=>c.querySelectorAll('button').forEach(b=>b.classList.toggle('on',one?S[k]===b.textContent:(S[k]||[]).includes(b.textContent)));
@@ -86,7 +86,7 @@ function build(){
  const proj=S.proj||`${act.replace(/\s*(사용하는|하는)$/,'')} SNS 광고 촬영`;
  const intro=`${act.replace(/하는$/,'')} 연출하실 ${(S.tage||'').replace(/대$/,'')}대 ${sexw} 배우 분 모집합니다!`;
  const att=(S.att||[]).join(', ');
- const body=[intro,...L(S.extra2),'','<촬영>',`장소 : ${S.place||''}`,`일자 : ${date}`,'','<촬영내용>',...(S.shot||[]),'','<촬영 준비물>','편한 복장 / 자세한 가이드는 확정시 연락으로 안내드림','','<페이>',`${S.pay||'○○'}만원 (3.3% 별도 공제)`,'','<지원 양식>',`메일 제목에 [${S.mtag||'○○'}]/ 성함/ 나이/ 연락처] 기재해주세요.`,att?`메일에 ${att} 필수로 첨부 부탁드립니다.`:'',`지원은 메일 ${mail||'○○@○○'} 로 지원 부탁드립니다.`,'','합격자에 한해 개별 연락 드리겠습니다.','지원해주시는 모든 분들 감사합니다.'].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
+ const body=[intro,...L(S.extra2),'','<촬영>',`장소 : ${(S.place||'').trim()||'○○'}`,`일자 : ${date}`,'','<촬영내용>',...(S.shot||[]),'','<촬영 준비물>','편한 복장 / 자세한 가이드는 확정시 연락으로 안내드림','','<페이>',`${S.pay||'○○'}만원 (3.3% 별도 공제)`,'','<지원 양식>',`메일 제목에 [${S.mtag||'○○'}]/ 성함/ 나이/ 연락처] 기재해주세요.`,att?`메일에 ${att} 필수로 첨부 부탁드립니다.`:'',`지원은 메일 ${mail||'○○@○○'} 로 지원 부탁드립니다.`,'','합격자에 한해 개별 연락 드리겠습니다.','지원해주시는 모든 분들 감사합니다.'].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
  const info={프로젝트명:proj,촬영기간:date,촬영지역:S.region,역할:role,성별:sex,국적:'내국인 전용',연령:`${a1}~${a2}`,인원:(S.n||1)+'명',페이:S.pay?S.pay+'만원':'',일정:'1회',계약서:'표준 계약서 작성',캐스팅방식:'프로필 심사',마감일:due?'~'+due:'',바로지원:S.direct};
  return{title,body,info}}
 function upd(){save();const b=build();pvt.textContent=b.title;pv.textContent=b.body;
@@ -94,7 +94,7 @@ function upd(){save();const b=build();pvt.textContent=b.title;pv.textContent=b.b
 const cp=async t=>{try{await navigator.clipboard.writeText(t);msg.textContent='복사했어요'}catch{msg.textContent='복사하지 못했어요'}};
 c1.onclick=()=>cp(build().title);c2.onclick=()=>cp(build().body);
 rs.onclick=()=>{if(confirm('입력한 내용을 지우고 기본값으로 돌릴까요?')){S=JSON.parse(JSON.stringify(D));save();location.reload()}};
-go.onclick=async()=>{const b=build(),miss=['act','pay','d1','dd','mtag'].filter(k=>!S[k]);
+go.onclick=async()=>{const b=build(),miss=['act','pay','d1','dd','place','mtag'].filter(k=>!S[k]);
  if(miss.length&&!confirm('비어 있는 칸이 있어요. 그래도 보낼까요?'))return;
  try{const r=await fetch('/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'post',...b,raw:S})});if(!r.ok)throw 0;msg.textContent='클로드에게 보냈어요. 확인 후 올릴게요.'}catch{msg.textContent='보내지 못했어요. 클로드가 켜져 있는지 확인해 주세요.'}};
 async function tick(){try{const s=await(await fetch('/state')).json();st.textContent=s.msg||(s.ready?'클로드 대기 중':'클로드 연결 대기');st.className=s.ready?'on':''}catch{st.textContent='보드 서버가 꺼졌어요';st.className=''}}
