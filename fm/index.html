@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}td{p
 const D={tag:'SNS 광고 촬영',tage:'2030',who:'여성',region:'서울',n:'1',direct:'안 씀 (메일 지원)',place:'',placeV:2,shot:['제품 사용 전, 후의 모습을 비교하는 촬영','연기 영상 자세한 가이드 제공'],extra2:'텐션 높은 분 환영!',att:['최근 사진','본인 목소리가 나오는 영상'],mpick:'회사 계정',mailP:'',mailC:''};
 const WD='일월화수목금토';const md=v=>{if(!v)return'';const d=new Date(v+'T00:00');return`${d.getMonth()+1}월 ${d.getDate()}일`};const mdw=v=>v?`${md(v)} (${WD[new Date(v+'T00:00').getDay()]})`:'';
 const AGE={'20대':['20대 초반','20대 후반'],'2030':['20대 중반','30대 초반'],'30대':['30대 초반','30대 후반']};
-const WHO={'여성':['여자','예쁜','여성'],'남성':['남자','잘생긴','남성'],'남여':['남자,여자','','남성, 여성']};
+const WHO={'여성':['여자','여성'],'남성':['남자','남성'],'남여':['남자,여자','남성, 여성']};
 let S;try{S=JSON.parse(localStorage.getItem('fm4')||'null')}catch{}if(S&&S.placeV!==2){S.place='';S.placeV=2}S=Object.assign(JSON.parse(JSON.stringify(D)),S||{});
 const save=()=>{try{localStorage.setItem('fm4',JSON.stringify(S))}catch{}};
 document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k,one=c.hasAttribute('data-one');
@@ -79,9 +79,9 @@ const L=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 function build(){
  const date=S.d1&&S.d2&&S.d1!==S.d2?`${md(S.d1)} or ${md(S.d2)} 중 1회`:md(S.d1||S.d2),due=mdw(S.dd),mail=S.mpick==='개인 계정'?S.mailP:S.mailC;
  mshow.textContent=mail?'→ '+mail:'메일 주소가 비어 있어요. "메일 주소 바꾸기"에서 적어 주세요.';
- const act=S.act||'○○ 사용하는',[sex,adj,sexw]=WHO[S.who]||WHO['여성'],[a1,a2]=AGE[S.tage]||AGE['2030'];
+ const act=S.act||'○○ 사용하는',[sex,sexw]=WHO[S.who]||WHO['여성'],[a1,a2]=AGE[S.tage]||AGE['2030'];
  const who=S.who==='남여'?'남여':(S.who==='남성'?'남성':'여성');
- const auto=`[${S.tag||'SNS 광고 촬영'}] ${act} ${S.tage||''} ${adj?adj+' ':''}${who} 모집!${S.tsuf?' '+S.tsuf:''}`.replace(/\s+/g,' '),title=(S.title||'').replace(/\s+/g,' ').trim()||auto;
+ const auto=`[${S.tag||'SNS 광고 촬영'}] ${act} ${S.tage||''} ${who} 모집!${S.tsuf?' '+S.tsuf:''}`.replace(/\s+/g,' '),title=(S.title||'').replace(/\s+/g,' ').trim()||auto;
  const role=`${act} ${sexw}`.replace(/\s+/g,' ');
  const proj=S.proj||`${act.replace(/\s*(사용하는|하는)$/,'')} SNS 광고 촬영`;
  const intro=`${act.replace(/하는$/,'')} 연출하실 ${(S.tage||'').replace(/대$/,'')}대 ${sexw} 배우 분 모집합니다!`;
