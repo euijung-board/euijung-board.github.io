@@ -42,7 +42,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}td{p
 </div><div class="ar">↓</div>
 
 <div class="card"><h2>2. 촬영 내용</h2>
-<label class="f">장소</label><input type="text" data-k="place" placeholder="예: 서울 마포구 스튜디오">
+<label class="f" for="plc">장소 (고르거나 직접 적기)</label><div class="chips" id="plb" data-k="place" data-one><button>스튜디오 or 가정집</button><button>집 내부에서 촬영</button></div><input type="text" id="plc" data-k="place" placeholder="직접 적기 (예: 서울 마포구 스튜디오)" style="margin-top:8px">
 <label class="f">촬영 내용 (여러 개 고르기)</label><div class="chips" data-k="shot"><button>오버하면서 제품 감탄하는 촬영</button><button>친구와 대화하면서 제품 감탄하는 촬영</button><button>제품 사용 전, 후의 모습을 비교하는 촬영</button><button>핸드폰 들고 셀프 카메라 촬영</button><button>연기 영상 자세한 가이드 제공</button></div>
 <label class="f">덧붙일 말 (줄마다 한 문장)</label><textarea data-k="extra2" placeholder="예: 텐션 높은 분 환영!"></textarea>
 </div><div class="ar">↓</div>
@@ -90,7 +90,7 @@ function build(){
  const info={프로젝트명:proj,촬영기간:date,촬영지역:S.region,역할:role,성별:sex,국적:'내국인 전용',연령:`${a1}~${a2}`,인원:(S.n||1)+'명',페이:S.pay?S.pay+'만원':'',일정:'1회',계약서:'표준 계약서 작성',캐스팅방식:'프로필 심사',마감일:due?'~'+due:'',바로지원:S.direct};
  return{title,body,info}}
 pvt.oninput=()=>{S.title=pvt.value;upd()};pvt.onblur=()=>upd();tauto.onclick=()=>{S.title='';upd()};
-function upd(){save();const b=build();if(document.activeElement!==pvt)pvt.value=b.title;tauto.hidden=!(S.title||'').trim();pvt.style.height='auto';pvt.style.height=pvt.scrollHeight+2+'px';pv.textContent=b.body;
+function upd(){save();if(document.activeElement!==plc)plc.value=S.place||'';plb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===(S.place||'').trim()));const b=build();if(document.activeElement!==pvt)pvt.value=b.title;tauto.hidden=!(S.title||'').trim();pvt.style.height='auto';pvt.style.height=pvt.scrollHeight+2+'px';pv.textContent=b.body;
  pvi.replaceChildren(...Object.entries(b.info).map(([k,v])=>{const r=document.createElement('tr');r.innerHTML='<td></td><td></td>';r.cells[0].textContent=k;r.cells[1].textContent=v||'—';return r}))}
 const cp=async t=>{try{await navigator.clipboard.writeText(t);msg.textContent='복사했어요'}catch{msg.textContent='복사하지 못했어요'}};
 c1.onclick=()=>cp(build().title);c2.onclick=()=>cp(build().body);
